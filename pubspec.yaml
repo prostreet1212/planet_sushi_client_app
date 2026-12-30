@@ -47,6 +47,7 @@ dependencies:
   uuid: ^4.6.0
   #customizable_counter: ^1.0.4
   easy_animated_indexed_stack: ^0.1.0
+  lottie: ^3.7.0
 
   flutter_map: ^8.3.2
   flutter_map_animations: ^0.11.0
@@ -99,6 +100,7 @@ flutter:
   assets:
     - assets/images/
     - assets/fonts/roboto_condensed/
+    - assets/lotties/
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -121,15 +123,12 @@ flutter:
     - family: RobotoCondensedRegular
       fonts:
         - asset: assets/fonts/roboto_condensed/RobotoCondensed-Regular.ttf
-
-
-
-
-
-
     - family: Custom
       fonts:
         - asset: assets/fonts/roboto_condensed/RobotoCondensed-Thin.ttf
+    - family: Digital
+      fonts:
+        - asset: assets/fonts/digital/digital_7.ttf
 
 
 

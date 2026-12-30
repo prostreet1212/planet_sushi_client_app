@@ -5,7 +5,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
-import '../../../data/model/osm_address.dart';
+import '../../../../data/model/osm_address.dart';
 import '../providers/map_picker_controller.dart';
 
 class AddressSearchField extends StatefulWidget {

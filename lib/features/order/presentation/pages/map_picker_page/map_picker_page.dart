@@ -8,14 +8,16 @@ import 'package:flutter_map_animations/flutter_map_animations.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
-import 'package:planet_sushi_client_app/features/order/pages/map_picker_page/providers/map_picker_controller.dart';
-import 'package:planet_sushi_client_app/features/order/pages/map_picker_page/widgets/address_search_field.dart';
-import 'package:planet_sushi_client_app/features/order/pages/map_picker_page/widgets/confirm_address_panel.dart';
-import 'package:planet_sushi_client_app/features/order/pages/map_picker_page/widgets/custom_map.dart';
-import 'package:planet_sushi_client_app/features/order/pages/map_picker_page/widgets/permission_dialog.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/map_picker_page/providers/map_picker_controller.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/map_picker_page/widgets/address_search_field.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/map_picker_page/widgets/confirm_address_panel.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/map_picker_page/widgets/custom_map.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/map_picker_page/widgets/permission_dialog.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../injection_container.dart' as di;
+import '../../../../../injection_container.dart' as di;
+
+
 
 @RoutePage()
 class MapPickerPage extends StatefulWidget {

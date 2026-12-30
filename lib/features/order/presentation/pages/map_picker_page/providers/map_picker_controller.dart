@@ -12,7 +12,7 @@ import 'package:location/location.dart';
 import 'package:provider/provider.dart';
 //import 'package:permission_handler/permission_handler.dart'  ;
 
-import '../../../data/model/osm_address.dart';
+import '../../../../data/model/osm_address.dart';
 import '../widgets/permission_dialog.dart';
 
 class MapPickerController extends ChangeNotifier {

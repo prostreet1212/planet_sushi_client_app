@@ -13,7 +13,6 @@ import 'package:planet_sushi_client_app/features/cart/datasource/cart_local_data
 import 'package:planet_sushi_client_app/features/cart/datasource/cart_remote_data_source.dart';
 import 'package:planet_sushi_client_app/features/cart/presentation/cubits/cart_cubit.dart';
 import 'package:planet_sushi_client_app/features/main/presentation/screens/providers/main_screen_state.dart';
-import 'package:planet_sushi_client_app/features/order/pages/map_picker_page/providers/map_picker_controller.dart';
 import 'package:planet_sushi_client_app/features/order/presentation/cubits/chekout_cubit/chekout_cubit.dart';
 import 'package:planet_sushi_client_app/features/profile/datasource/profile_local_data_source.dart';
 import 'package:planet_sushi_client_app/features/profile/datasource/profile_remote_data_source.dart';
@@ -22,6 +21,7 @@ import 'package:planet_sushi_client_app/features/profile/presentation/cubits/pro
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'features/auth/presentation/cubits/auth_status_cubit/auth_status_cubit.dart';
 import 'features/database/database.dart';
+import 'features/order/presentation/pages/map_picker_page/providers/map_picker_controller.dart';
 import 'features/shop/datasource/shop_local_data_source.dart';
 import 'features/shop/datasource/shop_repository.dart';
 import 'features/shop/datasource/shop_remote_data_source.dart';

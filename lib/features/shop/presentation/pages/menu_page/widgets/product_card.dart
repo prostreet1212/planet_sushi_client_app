@@ -16,6 +16,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:planet_sushi_client_app/injection_container.dart' as di;
 
 import '../../../../../../core/utils/utils.dart';
+import '../../../../../cart/presentation/pages/widgets/cart_counter.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -27,18 +28,119 @@ class ProductCard extends StatelessWidget {
     //bool isInCart=false;
     return InkWell(
       onTap: () async {
-        //di.sl<CartLocalDataSource>().insertCartItem(id!, product);
-        //di.sl<CartRemoteDataSource>().insertCart(id!, product.id);
+        /* var id = di.sl<Supabase>().client.auth.currentUser?.id;
+        await context.read<CartCubit>().insertCart(id, product);*/
+        showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            //showDragHandle: true,
+            useSafeArea: false,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(24.0),
+              ),
+            ),
+            builder: (sheetContext){
+              return SizedBox(
+                height: MediaQuery.of(context).size.height,
+                //color: Colors.lightBlueAccent,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Stack(
+                      alignment: AlignmentDirectional.topCenter,
+                      children: [
+                        ClipRRect(
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(24),
+                          ),
+                          child: CachedNetworkImage(
+                            width: double.infinity,
+                            height: 400,
+                            imageUrl: product.imageUrl ?? '',
+                           //fit: BoxFit.fitWidth,
+                            fit: BoxFit.cover,
+                            alignment: Alignment.bottomCenter,
+                            placeholderFadeInDuration: Duration(milliseconds: 0),
+                            fadeInDuration: Duration(milliseconds: 0),
+                            fadeOutDuration: Duration(milliseconds: 0),
 
-         var id = di.sl<Supabase>().client.auth.currentUser?.id;
-        await context.read<CartCubit>().insertCart(id, product);
+                            errorWidget: (context, url, error) => Container(
+                              width: 100,
+                              height: 100,
+                              color: Colors.grey[200],
+                              child: const Icon(
+                                Icons.broken_image,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Container(
+                            width: 32,
+                            height: 4,
+                            decoration: BoxDecoration(
+                              color: Colors.white70,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),),
+                      ],
+                    ),
+                  Padding(padding: EdgeInsetsGeometry.all(8),
+                  child: Column(
+                    children: [
+                      Text(
+                        product.name,
+                        maxLines: 2,
+                        //textScaleFactor: 0.8,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'RobotoCondensed',
+                          fontSize: 20,
+                        ),
+                      ),
+                      SizedBox(height: 12,),
+                      Text(
+                        product.description??'',
+                        maxLines: 2,
+                        //textScaleFactor: 0.8,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'RobotoCondensedRegular',
+                          fontSize: 18,
+                        ),
+                      ),
+                      SizedBox(height: 24,),
+                      Text(
+                        'Добавить в корзину',
+                        maxLines: 2,
+                        //textScaleFactor: 0.8,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'RobotoCondensed',
+                          fontSize: 20,
+                        ),
+                      ),
+                      CartCounter(
+                        counter: 1,
+                        onCounterChange: (newCounter) {
+                         /* context.read<CartCubit>().updateCartQuantity(
+                            CartItem(id: '1', userId: '1', productId: '1', quantity: 1),
+                            newCounter,
+                          );*/
+                        },
+                      ),
+                    ],
+                  ),)
 
-        //context.router.push(const ProductDetailRoute());
+                  ],
+                ),
+              );
+            });
 
-        // List<CartItem> a=await di.sl<CartLocalDataSource>().getCartItems();
-        // a.map((e){
-        //   print(e.product!.name);
-        // });
+
       },
       child: Card(
         //color: Colors.red,

@@ -6,7 +6,6 @@ import 'package:planet_sushi_client_app/features/auth/data/datasource/auth_data_
 import 'package:planet_sushi_client_app/features/auth/data/models/user_model.dart';
 import 'package:planet_sushi_client_app/features/auth/presentation/cubits/auth_status_cubit/auth_status_cubit.dart';
 import 'package:planet_sushi_client_app/features/auth/presentation/cubits/auth_status_cubit/auth_status_state.dart';
-import 'package:planet_sushi_client_app/features/order/pages/widgets/checkout_form/checkout_form.dart';
 import 'package:planet_sushi_client_app/features/profile/datasource/profile_local_data_source.dart';
 import 'package:planet_sushi_client_app/features/profile/presentation/cubits/profile_cubit/profile_cubit.dart';
 import 'package:planet_sushi_client_app/features/profile/presentation/cubits/profile_cubit/profile_state.dart';

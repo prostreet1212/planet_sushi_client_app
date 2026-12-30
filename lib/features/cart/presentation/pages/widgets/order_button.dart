@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lottie/lottie.dart';
 import 'package:planet_sushi_client_app/features/cart/datasource/cart_local_data_source.dart';
 import 'package:planet_sushi_client_app/features/cart/presentation/cubits/cart_state.dart';
 import 'package:planet_sushi_client_app/features/profile/presentation/cubits/profile_cubit/profile_state.dart';
@@ -14,9 +15,13 @@ import '../../../models/cart_item.dart';
 import '../../cubits/cart_cubit.dart';
 
 class OrderButton extends StatelessWidget {
-  const OrderButton({super.key,required this.formKey,required this.onInvalid});
+  const OrderButton({
+    super.key,
+    required this.formKey,
+    required this.onInvalid,
+  });
 
- final  GlobalKey<FormState> formKey;
+  final GlobalKey<FormState> formKey;
   final VoidCallback? onInvalid;
 
   //final double totalPrice;
@@ -32,9 +37,7 @@ class OrderButton extends StatelessWidget {
           child: BlocSelector<CartCubit, CartState, double>(
             selector: (state) {
               return state is CartLoaded
-                  ? context
-                        .read<CartCubit>()
-                        .totalPrice
+                  ? context.read<CartCubit>().totalPrice
                   : 0;
             },
             builder: (context, totalPrice) {
@@ -55,15 +58,18 @@ class OrderButton extends StatelessWidget {
                   //_submit(context, totalPrice);
                   /*const snackBar = SnackBar(content: Text('Yay! A SnackBar!'),behavior: SnackBarBehavior.floating);
                   ScaffoldMessenger.of(context).showSnackBar(snackBar);*/
+                 // final parentContext = context;
+
                   if (formKey.currentState!.validate()) {
-                    ScaffoldMessenger.of(context).showSnackBar(
+                     _submit(context, totalPrice);
+                   /* ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(content: Text('успех')),
-                    );
-                  }else{
+                    );*/
+                  } else {
                     onInvalid?.call();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('ошибка')),
-                    );
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(const SnackBar(content: Text('ошибка')));
                   }
                 },
               );
@@ -114,12 +120,55 @@ Future<void> _submit(BuildContext context, double totalPrice) async {
       await context.read<CartCubit>().deleteCart(item);
     }
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
+    /*ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Заказ оформлен!')));
-    context.router.pop();
+    ).showSnackBar(const SnackBar(content: Text('Заказ оформлен!')));*/
+    //context.router.pop();
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8))),
+          //contentPadding: EdgeInsets.symmetric(vertical: 10),
+          title: Text('Заказ оформлен!'),
+          //content: Text('Перейти в заказы'),
+          //icon: const Icon(Icons.check_circle),
+          icon: Lottie.asset('assets/lotties/success_check.json',
+            repeat: false,
+            width: 150,
+            height: 150,),
+          actions: [
+            /* TextButton(
+                              style: TextButton.styleFrom(
+                                textStyle: Theme.of(
+                                  context,
+                                ).textTheme.labelLarge,
+                              ),
+                              child: const Text('нет'),
+                              onPressed: () {
+                                dialogContext.router.pop();
+                              },
+                            ),*/
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(
+                  context,
+                ).textTheme.labelLarge,
+              ),
+              child: const Text('перейти в заказы'),
+              onPressed: () {
+                dialogContext.router.pop();
+                final tabsRouter = AutoTabsRouter.of(context);
+                tabsRouter.setActiveIndex(2);
+              },
+            ),
+          ],
+        );
+      },
+    );
   } else {
-    final err = context.read<CheckoutCubit>().state.error ?? 'Ошибка';
+    final err = context.read<CheckoutCubit>().state.error ?? 'Возникла ошибка при оформлени заказа';
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
   }
 }

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_animations/flutter_map_animations.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:planet_sushi_client_app/features/order/pages/map_picker_page/providers/map_picker_controller.dart';
 import 'package:provider/provider.dart';
+
+import '../providers/map_picker_controller.dart';
 
 class CustomMap extends StatelessWidget {
   const CustomMap({super.key});

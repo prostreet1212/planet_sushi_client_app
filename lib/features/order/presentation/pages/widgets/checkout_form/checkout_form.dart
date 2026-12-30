@@ -7,16 +7,16 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 import 'package:intl/intl.dart';
-import 'package:planet_sushi_client_app/features/order/pages/widgets/checkout_form/widgets/address_field.dart';
-import 'package:planet_sushi_client_app/features/order/pages/widgets/checkout_form/widgets/label_field.dart';
-import 'package:planet_sushi_client_app/features/order/pages/widgets/checkout_form/widgets/section_title.dart';
-import 'package:planet_sushi_client_app/features/order/pages/widgets/checkout_form/widgets/time_picker_field.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/widgets/checkout_form/widgets/address_field.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/widgets/checkout_form/widgets/label_field.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/widgets/checkout_form/widgets/section_title.dart';
+import 'package:planet_sushi_client_app/features/order/presentation/pages/widgets/checkout_form/widgets/time_picker_field/time_picker_field.dart';
 import 'package:planet_sushi_client_app/features/profile/presentation/cubits/profile_cubit/profile_cubit.dart';
 import 'package:planet_sushi_client_app/features/profile/presentation/cubits/profile_cubit/profile_state.dart';
 
-import '../../../data/model/order_model.dart';
-import '../../../presentation/cubits/chekout_cubit/checkout_state.dart';
-import '../../../presentation/cubits/chekout_cubit/chekout_cubit.dart';
+import '../../../../data/model/order_model.dart';
+import '../../../cubits/chekout_cubit/checkout_state.dart';
+import '../../../cubits/chekout_cubit/chekout_cubit.dart';
 
 class CheckoutForm extends StatefulWidget {
   const CheckoutForm({super.key, required this.formKey});
@@ -73,7 +73,7 @@ class CheckoutFormState extends State<CheckoutForm> {
     final keys = <GlobalKey<FormFieldState<dynamic>>>[
       _nameFieldKey,
       _addressFieldKey,
-      _timePickerFieldKey
+      _timePickerFieldKey,
       // отсутствует в дереве при самовывозе — просто пропустится
     ];
 
@@ -249,7 +249,7 @@ class CheckoutFormState extends State<CheckoutForm> {
                       if (checkoutFormState.cookingTimeType ==
                           CookingTimeType.scheduled) ...[
                         const SizedBox(height: 12),
-                        TimePickerField(fieldKey: _timePickerFieldKey,),
+                        TimePickerField(fieldKey: _timePickerFieldKey),
                       ],
                       const Divider(thickness: 1),
                       const SizedBox(height: 20),
@@ -269,7 +269,36 @@ class CheckoutFormState extends State<CheckoutForm> {
                       const SizedBox(height: 20),
 
                       const SectionTitle('Способ оплаты'),
-                      RadioListTile<PaymentType>(
+                      RadioGroup<PaymentType>(
+                        groupValue: checkoutFormState.paymentType,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            RadioListTile<PaymentType>(
+                              value: PaymentType.onReceipt,
+                              title: const Text('При получении',style: TextStyle(fontSize: 17),),
+                              contentPadding: EdgeInsets.zero,
+                              minVerticalPadding: 0,
+                              visualDensity: VisualDensity.compact,
+                              //materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              dense: true,
+                            ),
+                            RadioListTile<PaymentType>(
+                              value: PaymentType.cardNow,
+                              title: const Text('Картой сейчас',style: TextStyle(fontSize: 17),),
+                              contentPadding: EdgeInsets.zero,
+                              minVerticalPadding: 0,
+                              visualDensity: VisualDensity.compact,
+                              //materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              dense: true,
+                            ),
+                          ],
+                        ),
+                        onChanged: (value) {
+                          context.read<CheckoutCubit>().setPayment(value!);
+                        },
+                      ),
+                      /*RadioListTile<PaymentType>(
                         value: PaymentType.onReceipt,
                         groupValue: checkoutFormState.paymentType,
                         onChanged: (v) =>
@@ -286,11 +315,11 @@ class CheckoutFormState extends State<CheckoutForm> {
                         title: const Text('Картой сейчас'),
                         contentPadding: EdgeInsets.zero,
                         dense: true,
-                      ),
+                      ),*/
 
-                      if (checkoutFormState.error != null)
+                      /* if (checkoutFormState.error != null)
                         Padding(
-                          padding: const EdgeInsets.only(top: 8),
+                          padding: const EdgeInsets.only(top: 30/*8*/),
                           child: Text(
                             checkoutFormState.error!,
                             style: const TextStyle(
@@ -298,7 +327,7 @@ class CheckoutFormState extends State<CheckoutForm> {
                               fontSize: 13,
                             ),
                           ),
-                        ),
+                        ),*/
                     ],
                   ),
                 ),

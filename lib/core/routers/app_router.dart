@@ -9,8 +9,8 @@ import 'package:planet_sushi_client_app/features/main/presentation/screens/main_
 import 'package:planet_sushi_client_app/features/shop/presentation/pages/product_detail_page/product_detail_page.dart';
 
 import '../../features/cart/presentation/pages/cart_page.dart';
-import '../../features/order/pages/map_picker_page/map_picker_page.dart';
-import '../../features/order/pages/order_page.dart';
+import '../../features/order/presentation/pages/map_picker_page/map_picker_page.dart';
+import '../../features/order/presentation/pages/order_page.dart';
 import '../../features/profile/presentation/pages/profile_page/profile_page.dart';
 import '../../features/shop/presentation/pages/menu_page/menu_page.dart';
 

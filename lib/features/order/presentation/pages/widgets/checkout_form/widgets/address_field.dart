@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:planet_sushi_client_app/core/routers/app_router.dart';
 
-import '../../../../presentation/cubits/chekout_cubit/chekout_cubit.dart';
+import '../../../../cubits/chekout_cubit/chekout_cubit.dart';
 import '../../../map_picker_page/map_picker_page.dart';
 import '../checkout_form.dart';
 

@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
           ),*/
           colorScheme: .fromSeed(seedColor: Colors.yellow),
           useMaterial3: false,
-          fontFamily: 'RobotoCondensed',
+         // fontFamily: 'RobotoCondensed',
         ),
         debugShowCheckedModeBanner: false,
         routerConfig: di.sl<AppRouter>().config(),
